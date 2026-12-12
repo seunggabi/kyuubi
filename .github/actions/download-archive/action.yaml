@@ -64,7 +64,7 @@ runs:
     # Only master pushes save, so PR refs do not each hold their own copy of the same
     # archives and evict master's from the repository cache quota.
     - name: Save archive cache
-      if: github.event_name == 'push' && github.ref == 'refs/heads/master' && steps.cache.outputs.cache-hit != 'true'
+      if: github.event_name == 'push' && (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/ci-cache-verify') && steps.cache.outputs.cache-hit != 'true'
       uses: actions/cache/save@v6
       with:
         path: ${{ steps.archive.outputs.path }}
