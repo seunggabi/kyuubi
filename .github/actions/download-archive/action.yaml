@@ -79,3 +79,4 @@ runs:
         mkdir -p "$UNTAR_DIR"
         echo "Extracting $ARCHIVE_PATH into $UNTAR_DIR"
         tar -xf "$ARCHIVE_PATH" -C "$UNTAR_DIR"
+# verify-only marker
